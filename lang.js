@@ -1,53 +1,53 @@
 /* =========================================================
-   Project: The Rainbow Thief & Key to Cloud-Mountain
-   File: lang.js (Bilingual Engine: English + Hindi)
+   Project: The Rainbow Thief & Key to Cloud-Mountain (Full Edition)
+   File: lang.js (Bilingual Story, Characters & UI: English + Hindi)
    Copyright © 2026 Pralay Chakraborty. All Rights Reserved.
    ========================================================= */
 
 const translations = {
     en: {
         title: "The Rainbow Thief & Key to Cloud-Mountain",
-        welcomeHeading: "Welcome to the Cloud-Mountain Adventure!",
-        storyIntro: "The cunning Rainbow Thief has stolen the seven colors of the sky and locked them behind the gates of Cloud-Mountain. Collect all colors, find the golden key, and restore the rainbow!",
+        welcomeHeading: "Aryan vs. Kalia: The Cloud-Mountain Quest",
+        storyIntro: "The wicked shadow-thief Kalia has stolen the 7 colors of the sky and hidden them atop Cloud-Mountain! Guide brave Aryan to collect all 7 colors, dodge Kalia, and unlock the Golden Key.",
         startBtn: "Start Adventure",
-        stage1Title: "Stage 1: Catch the Missing Colors",
-        stage1Instruction: "Click on the floating color orbs to rescue the 7 colors of the rainbow!",
-        stage2Title: "Stage 2: The Key to Cloud-Mountain",
-        stage2Instruction: "All 7 colors are back! Now solve the riddle to unlock the Cloud-Mountain gate.",
-        victoryHeading: "Congratulations! The Rainbow Shines Again!",
-        victoryText: "You defeated the Rainbow Thief and unlocked the Cloud-Mountain. The sky is colorful once more!",
+        musicOn: "🔊 Music: ON",
+        musicOff: "🔇 Music: OFF",
+        scoreText: "Score:",
+        colorsText: "Colors:",
+        stage1Guide: "Move Aryan (Click/Touch or Arrow Keys) to collect 7 colors & avoid Kalia!",
+        stage2Title: "Cloud-Mountain Gate & The Golden Key",
+        stage2Instruction: "Kalia is defeated! Answer the Mountain Guardian's riddle to claim the Golden Key:",
+        victoryHeading: "Victory! Aryan Restored the Rainbow!",
+        victoryText: "With the Golden Key, Cloud-Mountain shines again and Kalia has vanished into the mist. Final Score:",
         playAgainBtn: "Play Again",
-        scoreLabel: "Colors Rescued:",
         copyright: "Copyright © 2026 Pralay Chakraborty. All Rights Reserved."
     },
     hi: {
         title: "इंद्रधनुष चोर और मेघ-पर्वत की चाबी",
-        welcomeHeading: "मेघ-पर्वत (Cloud-Mountain) के रोमांच में आपका स्वागत है!",
-        storyIntro: "चालाक इंद्रधनुष चोर ने आसमान के सातों रंग चुरा लिए हैं और उन्हें मेघ-पर्वत के द्वार के पीछे बंद कर दिया है। सभी रंगों को इकट्ठा करें, सुनहरी चाबी खोजें और इंद्रधनुष को वापस लाएं!",
+        welcomeHeading: "आर्यन बनाम कालिया: मेघ-पर्वत की खोज",
+        storyIntro: "दुष्ट छाया-चोर कालिया ने आसमान के सातों रंग चुरा लिए हैं और उन्हें मेघ-पर्वत की चोटी पर छिपा दिया है! बहादुर आर्यन को रास्ता दिखाएं, कालिया से बचते हुए सभी 7 रंग इकट्ठा करें और सुनहरी चाबी हासिल करें।",
         startBtn: "अभियान शुरू करें",
-        stage1Title: "चरण 1: खोए हुए रंगों को पकड़ें",
-        stage1Instruction: "इंद्रधनुष के 7 रंगों को बचाने के लिए तैरते हुए रंगीन गोलों पर क्लिक करें!",
-        stage2Title: "चरण 2: मेघ-पर्वत की चाबी",
-        stage2Instruction: "सातों रंग वापस आ गए हैं! अब मेघ-पर्वत का द्वार खोलने के लिए पहेली सुलझाएं।",
-        victoryHeading: "बधाई हो! इंद्रधनुष फिर से चमक उठा है!",
-        victoryText: "आपने इंद्रधनुष चोर को हरा दिया और मेघ-पर्वत का द्वार खोल दिया। आसमान फिर से रंगीन हो गया है!",
+        musicOn: "🔊 संगीत: चालू",
+        musicOff: "🔇 संगीत: बंद",
+        scoreText: "स्कोर:",
+        colorsText: "रंग:",
+        stage1Guide: "आर्यन को चलाएं (क्लिक/टच या एरो कीज़ से), 7 रंग पकड़ें और कालिया से बचें!",
+        stage2Title: "मेघ-पर्वत का द्वार और सुनहरी चाबी",
+        stage2Instruction: "कालिया हार गया है! सुनहरी चाबी पाने के लिए पर्वत रक्षक की पहेली सुलझाएं:",
+        victoryHeading: "विजय! आर्यन ने इंद्रधनुष को फिर से जीवित कर दिया!",
+        victoryText: "सुनहरी चाबी से मेघ-पर्वत फिर से चमक उठा है और कालिया धुंध में गायब हो गया। कुल स्कोर:",
         playAgainBtn: "फिर से खेलें",
-        scoreLabel: "बचाए गए रंग:",
         copyright: "कॉपीराइट © 2026 प्रलय चक्रवर्ती (Pralay Chakraborty)। सर्वाधिकार सुरक्षित।"
     }
 };
 
-// বর্তমান ভাষা সেট করার ফাংশন
 let currentLang = 'en';
 
 function setLanguage(lang) {
     currentLang = lang;
-
-    // বাটনের Active রঙ পরিবর্তন
     document.getElementById('btn-en').classList.toggle('active', lang === 'en');
     document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
 
-    // পেজের লেখা পরিবর্তন
     const t = translations[lang];
     if (document.getElementById('game-title')) document.getElementById('game-title').innerText = t.title;
     if (document.getElementById('welcome-heading')) document.getElementById('welcome-heading').innerText = t.welcomeHeading;
@@ -55,7 +55,6 @@ function setLanguage(lang) {
     if (document.getElementById('start-btn')) document.getElementById('start-btn').innerText = t.startBtn;
     if (document.getElementById('copyright-text')) document.getElementById('copyright-text').innerText = t.copyright;
 
-    // যদি গেম চলাকালীন ভাষা বদলানো হয়, তবে চলমান স্ক্রিনের লেখাও আপডেট হবে
     if (typeof updateDynamicGameText === "function") {
         updateDynamicGameText();
     }
