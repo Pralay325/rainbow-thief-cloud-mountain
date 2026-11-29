@@ -1,0 +1,160 @@
+/* =========================================================
+   Project: The Rainbow Thief & Key to Cloud-Mountain
+   Copyright © 2026 Pralay Chakraborty. All Rights Reserved.
+   ========================================================= */
+
+/* মূল পেজ ও ব্যাকগ্রাউন্ড সেটআপ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    padding: 15px;
+}
+
+/* ব্যাকগ্রাউন্ড রঙের হালকা অ্যানিমেশন */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* গেমের মূল বক্স (Wrapper) */
+#game-wrapper {
+    width: 100%;
+    max-width: 850px;
+    background: rgba(15, 23, 42, 0.88);
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* উপরের হেডার ও ভাষা পরিবর্তনের বার */
+#game-header {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#game-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #ff7eb3, #ff758c, #ffd166, #06d6a0, #118ab2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* English ও हिन्दी বাটন ডিজাইন */
+.lang-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.lang-btn {
+    padding: 6px 14px;
+    border: 1px solid #38bdf8;
+    background: transparent;
+    color: #38bdf8;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.lang-btn:hover {
+    background: rgba(56, 189, 248, 0.2);
+}
+
+.lang-btn.active {
+    background: #38bdf8;
+    color: #0f172a;
+}
+
+/* গেমের মূল মঞ্চ (Stage) */
+#game-stage {
+    padding: 40px 25px;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at top, #1e293b, #0f172a);
+}
+
+.screen h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #f8fafc;
+}
+
+.screen p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    max-width: 600px;
+    margin: 0 auto 28px auto;
+}
+
+/* স্টার্ট অ্যাডভেঞ্চার বাটন */
+.primary-btn {
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #0f172a;
+    background: linear-gradient(45deg, #ffd166, #06d6a0);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(6, 214, 160, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(6, 214, 160, 0.6);
+}
+
+/* ফুটার ও কপিরাইট */
+#game-footer {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 12px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* মোবাইল ও ছোট স্ক্রিনের জন্য রেসপনসিভ ডিজাইন */
+@media (max-width: 600px) {
+    #game-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    #game-title {
+        font-size: 1.15rem;
+    }
+    .screen h2 {
+        font-size: 1.4rem;
+    }
+}
