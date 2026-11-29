@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Rainbow Thief & Key to Cloud-Mountain</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-wrapper">
+        <!-- উপরের বার: টাইটেল ও ভাষা পরিবর্তন (English + हिन्दी) -->
+        <header id="game-header">
+            <h1 id="game-title">The Rainbow Thief & Key to Cloud-Mountain</h1>
+            <div class="lang-controls">
+                <button id="btn-en" class="lang-btn active" onclick="setLanguage('en')">English</button>
+                <button id="btn-hi" class="lang-btn" onclick="setLanguage('hi')">हिन्दी</button>
+            </div>
+        </header>
+
+        <!-- গেমের মূল স্ক্রিন -->
+        <main id="game-stage">
+            <div id="start-screen" class="screen active">
+                <h2 id="welcome-heading">Welcome to the Cloud-Mountain Adventure!</h2>
+                <p id="story-intro">The colors of the sky have been stolen. Find the hidden key to restore the rainbow.</p>
+                <button id="start-btn" class="primary-btn">Start Adventure</button>
+            </div>
+            
+            <canvas id="game-canvas" width="800" height="450" style="display: none;"></canvas>
+        </main>
+
+        <!-- ফুটার ও কপিরাইট নোটিশ -->
+        <footer id="game-footer">
+            <p id="copyright-text">Copyright &copy; 2026 Pralay Chakraborty. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script src="lang.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
