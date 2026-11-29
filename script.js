@@ -1,6 +1,6 @@
 /* =========================================================
    Project: The Rainbow Thief & Key to Cloud-Mountain (Full Edition)
-   File: script.js (Visual Characters, Score & Continuous Sound Mixing)
+   File: script.js (Visual Characters, Dynamic Riddles & Sound FX)
    Copyright © 2026 Pralay Chakraborty. All Rights Reserved.
    ========================================================= */
 
@@ -11,7 +11,6 @@ let isMusicPlaying = false;
 let bgmInterval = null;
 let bgmStep = 0;
 
-// শান্ত ও জাদুকরী ব্যাকগ্রাউন্ড মেলোডি নোটস
 const melodyNotes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
 
 function initAudio() {
@@ -23,7 +22,6 @@ function initAudio() {
     }
 }
 
-// ব্যাকগ্রাউন্ড মিউজিক লুপ চালু করা
 function startContinuousBGM() {
     initAudio();
     if (isMusicPlaying) return;
@@ -38,7 +36,6 @@ function startContinuousBGM() {
         const freq = melodyNotes[bgmStep % melodyNotes.length];
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
         
-        // ব্যাকগ্রাউন্ড মিউজিকের ভলিউম হালকা রাখা যাতে সাউন্ড ইফেক্ট পরিষ্কার শোনা যায়
         gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
         
@@ -64,7 +61,6 @@ function toggleMusic() {
     }
 }
 
-// সাউন্ড ইফেক্ট মিক্সার (রঙ সংগ্রহ, কালিয়ার আঘাত, চাবি আনলক)
 function playSFX(freq, type = 'triangle', duration = 0.3, delay = 0) {
     initAudio();
     const osc = audioCtx.createOscillator();
@@ -116,8 +112,8 @@ let score = 0;
 let collectedCount = 0;
 let colorOrbs = [];
 let animationFrameId = null;
+let currentRiddleObj = null;
 
-// দৃশ্যমান চরিত্র: আর্য (Hero) এবং কালিয়া (Villain)
 let aryan = { x: 100, y: 200, targetX: 100, targetY: 200, radius: 22 };
 let kalia = { x: 600, y: 150, vx: 2.3, vy: 1.9, radius: 28, hitCooldown: 0 };
 
@@ -135,7 +131,6 @@ if (startBtn) {
 
 // --- ৩. দৃশ্যমান মেঘের পাহাড়, আর্য এবং কালিয়া আঁকার ফাংশন ---
 function drawSceneryAndCharacters(ctx, canvas) {
-    // মেঘের পাহাড় (Cloud-Mountain) ব্যাকগ্রাউন্ডে আঁকা
     ctx.fillStyle = "#1e293b";
     ctx.beginPath();
     ctx.moveTo(220, canvas.height);
@@ -144,7 +139,6 @@ function drawSceneryAndCharacters(ctx, canvas) {
     ctx.closePath();
     ctx.fill();
 
-    // পাহাড়ের চূড়ায় বরফ ও মেঘ
     ctx.fillStyle = "#f8fafc";
     ctx.beginPath();
     ctx.moveTo(380, 110);
@@ -154,7 +148,6 @@ function drawSceneryAndCharacters(ctx, canvas) {
     ctx.closePath();
     ctx.fill();
 
-    // মেঘের ভেলা
     ctx.font = "28px sans-serif";
     ctx.fillText("☁️", 70, 60);
     ctx.fillText("☁️", 345, 95);
@@ -165,7 +158,7 @@ function drawSceneryAndCharacters(ctx, canvas) {
     ctx.textAlign = "center";
     ctx.fillText(currentLang === 'hi' ? "⛰️ मेघ-पर्वत (Cloud-Mountain)" : "⛰️ Cloud-Mountain", 380, 200);
 
-    // হিরো আর্য (Aryan) আঁকা
+    // হিরো আর্য
     ctx.beginPath();
     ctx.arc(aryan.x, aryan.y, aryan.radius, 0, Math.PI * 2);
     ctx.fillStyle = "#38bdf8";
@@ -180,7 +173,7 @@ function drawSceneryAndCharacters(ctx, canvas) {
     ctx.font = "bold 12px sans-serif";
     ctx.fillText(currentLang === 'hi' ? "आर्यन" : "Aryan", aryan.x, aryan.y - 26);
 
-    // খলনায়ক কালিয়া (Kalia - The Rainbow Thief) আঁকা
+    // খলনায়ক কালিয়া
     ctx.beginPath();
     ctx.arc(kalia.x, kalia.y, kalia.radius, 0, Math.PI * 2);
     ctx.fillStyle = kalia.hitCooldown > 0 ? "#ef4444" : "#311042";
@@ -196,10 +189,11 @@ function drawSceneryAndCharacters(ctx, canvas) {
     ctx.fillText(currentLang === 'hi' ? "कालिया" : "Kalia", kalia.x, kalia.y - 32);
 }
 
-// --- ৪. Stage 1: আর্য বনাম কালিয়া (৭টি রঙ সংগ্রহ ও স্কোর) ---
+// --- ৪. Stage 1: আর্য বনাম কালিয়া ---
 function startStage1() {
     gameState = "stage1";
     collectedCount = 0;
+    currentRiddleObj = null;
     aryan = { x: 90, y: 260, targetX: 90, targetY: 260, radius: 22 };
     kalia = { x: 640, y: 120, vx: 2.2, vy: 1.8, radius: 28, hitCooldown: 0 };
 
@@ -225,7 +219,6 @@ function startStage1() {
     const canvas = document.getElementById("game-canvas");
     const ctx = canvas.getContext("2d");
 
-    // ৭টি ভাসমান রঙ তৈরি
     colorOrbs = rainbowColors.map((col, idx) => ({
         ...col,
         index: idx,
@@ -237,7 +230,6 @@ function startStage1() {
         collected: false
     }));
 
-    // মাউস ক্লিক বা টাচ দিয়ে আর্যকে চালানো
     canvas.addEventListener("click", (e) => {
         const rect = canvas.getBoundingClientRect();
         const scaleX = canvas.width / rect.width;
@@ -246,7 +238,6 @@ function startStage1() {
         aryan.targetY = (e.clientY - rect.top) * scaleY;
     });
 
-    // কীবোর্ড অ্যারো কী (Arrow Keys) দিয়ে আর্যকে চালানো
     window.onkeydown = (e) => {
         if (gameState !== "stage1") return;
         const step = 28;
@@ -260,21 +251,17 @@ function startStage1() {
         if (gameState !== "stage1") return;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // আর্যের মসৃণ চলাচল
         aryan.x += (aryan.targetX - aryan.x) * 0.12;
         aryan.y += (aryan.targetY - aryan.y) * 0.12;
 
-        // কালিয়ার চলাচল (আর্যকে হালকা তাড়া করবে)
         kalia.x += kalia.vx;
         kalia.y += kalia.vy;
         if (kalia.x - kalia.radius < 0 || kalia.x + kalia.radius > canvas.width) kalia.vx *= -1;
         if (kalia.y - kalia.radius < 0 || kalia.y + kalia.radius > canvas.height) kalia.vy *= -1;
         if (kalia.hitCooldown > 0) kalia.hitCooldown--;
 
-        // ব্যাকগ্রাউন্ড পাহাড় ও চরিত্র আঁকা
         drawSceneryAndCharacters(ctx, canvas);
 
-        // কালিয়ার সাথে আর্যের ধাক্কা লাগলে স্কোর কমবে
         const distToKalia = Math.hypot(aryan.x - kalia.x, aryan.y - kalia.y);
         if (distToKalia < aryan.radius + kalia.radius - 5 && kalia.hitCooldown === 0) {
             score = Math.max(0, score - 50);
@@ -283,7 +270,6 @@ function startStage1() {
             document.getElementById("hud-score-val").innerText = score;
         }
 
-        // ৭টি রঙ আঁকা ও আর্য দ্বারা সংগ্রহ করা
         colorOrbs.forEach((orb) => {
             if (!orb.collected) {
                 orb.x += orb.vx;
@@ -304,7 +290,6 @@ function startStage1() {
                 ctx.textAlign = "center";
                 ctx.fillText(currentLang === 'hi' ? orb.nameHi : orb.nameEn, orb.x, orb.y + 4);
 
-                // আর্য রঙের কাছে গেলে রঙ সংগ্রহ হবে
                 const distToOrb = Math.hypot(aryan.x - orb.x, aryan.y - orb.y);
                 if (distToOrb < aryan.radius + orb.radius) {
                     orb.collected = true;
@@ -328,19 +313,69 @@ function startStage1() {
     animateStage1();
 }
 
-// --- ৫. Stage 2: মেঘ-পর্বতের চাবি (The Golden Key) ---
+// --- ৫. Stage 2: ৫টি নতুন ও এলোমেলো ধাঁধা (Dynamic Riddles) ---
+const riddleBank = [
+    {
+        qEn: "Guardian's Riddle: 'I have no doors, yet I hold the 7 colors of the sky. Only sunlight and rain together can paint me. What am I?'",
+        qHi: "पर्वत रक्षक की पहेली: 'मेरे कोई दरवाजे नहीं हैं, फिर भी मुझमें आसमान के 7 रंग समाए हैं। केवल धूप और बारिश मिलकर मुझे बना सकते हैं। मैं कौन हूँ?'",
+        options: [
+            { en: "The Rainbow Arch (इंद्रधनुष)", hi: "इंद्रधनुष (The Rainbow)", correct: true },
+            { en: "Kalia's Dark Shadow (कालिया की परछाई)", hi: "कालिया की परछाई (Kalia's Shadow)", correct: false },
+            { en: "Midnight Fog (आधी रात का कोहरा)", hi: "आधी रात का कोहरा (Midnight Fog)", correct: false }
+        ]
+    },
+    {
+        qEn: "Guardian's Riddle: 'I float high above Cloud-Mountain without wings, I cry without eyes, and I carry the rain. What am I?'",
+        qHi: "पर्वत रक्षक की पहेली: 'मैं बिना पंखों के मेघ-पर्वत के ऊपर तैरता हूँ, बिना आँखों के रोता हूँ और बारिश लाता हूँ। मैं कौन हूँ?'",
+        options: [
+            { en: "A Rain Cloud (बारिश का बादल)", hi: "बारिश का बादल (A Rain Cloud)", correct: true },
+            { en: "A Golden Key (सुनहरी चाबी)", hi: "सुनहरी चाबी (A Golden Key)", correct: false },
+            { en: "A Stone Statue (पत्थर की मूर्ति)", hi: "पत्थर की मूर्ति (Stone Statue)", correct: false }
+        ]
+    },
+    {
+        qEn: "Guardian's Riddle: 'I am the golden light that chases away Kalia's darkness and wakes up the sky every morning. Who am I?'",
+        qHi: "पर्वत रक्षक की पहेली: 'मैं वह सुनहरी रोशनी हूँ जो कालिया के अंधेरे को दूर भगाती है और हर सुबह आसमान को जगाती है। मैं कौन हूँ?'",
+        options: [
+            { en: "The Morning Sun (सुबह का सूरज)", hi: "सुबह का सूरज (The Morning Sun)", correct: true },
+            { en: "The Cold Moon (ठंडा चाँद)", hi: "ठंडा चाँद (The Cold Moon)", correct: false },
+            { en: "A Silent Cave (शांत गुफा)", hi: "शांत गुफा (A Silent Cave)", correct: false }
+        ]
+    },
+    {
+        qEn: "Guardian's Riddle: 'Which color sits right at the very top of the rainbow arch?'",
+        qHi: "पर्वत रक्षक की पहेली: 'इंद्रधनुष के मेहराब में सबसे ऊपर कौन सा रंग होता है?'",
+        options: [
+            { en: "Red (लाल)", hi: "लाल (Red)", correct: true },
+            { en: "Violet (बैंगनी)", hi: "बैंगनी (Violet)", correct: false },
+            { en: "Green (हरा)", hi: "हरा (Green)", correct: false }
+        ]
+    },
+    {
+        qEn: "Guardian's Riddle: 'I have teeth, yet I cannot bite. I open the secret gate of Cloud-Mountain for Aryan. What am I?'",
+        qHi: "पर्वत रक्षक की पहेली: 'मेरे दाँत हैं, फिर भी मैं काट नहीं सकता। मैं आर्यन के लिए मेघ-पर्वत का गुप्त द्वार खोलता हूँ। मैं कौन हूँ?'",
+        options: [
+            { en: "The Golden Key (सुनहरी चाबी)", hi: "सुनहरी चाबी (The Golden Key)", correct: true },
+            { en: "A Mountain Tiger (पहाड़ी बाघ)", hi: "पहाड़ी बाघ (Mountain Tiger)", correct: false },
+            { en: "A Thunder Bolt (बिजली की चमक)", hi: "बिजली की चमक (Thunder Bolt)", correct: false }
+        ]
+    }
+];
+
 function startStage2() {
     gameState = "stage2";
     const t = translations[currentLang];
 
-    const riddleEn = "Guardian's Riddle: 'I have no doors, yet I hold the 7 colors of the sky. Only the Golden Key of sunlight and rain opens me. What am I?'";
-    const riddleHi = "पर्वत रक्षक की पहेली: 'मेरे कोई दरवाजे नहीं हैं, फिर भी मुझमें आसमान के 7 रंग समाए हैं। धूप और बारिश की सुनहरी चाबी ही मुझे खोलती है। मैं कौन हूँ?'";
-
-    const options = [
-        { en: "1. Kalia's Dark Cave (कालिया की अंधेरी गुफा)", hi: "1. कालिया की अंधेरी गुफा (Kalia's Cave)", correct: false },
-        { en: "2. The Rainbow Arch (इंद्रधनुष का मेहराब)", hi: "2. इंद्रधनुष का मेहराब (The Rainbow)", correct: true },
-        { en: "3. Midnight Storm (आधी रात का तूफान)", hi: "3. आधी रात का तूफान (Midnight Storm)", correct: false }
-    ];
+    // যদি নতুন করে স্টেজ ২ শুরু হয় তবে একটি নতুন ধাঁধা বেছে নিয়ে অপশনগুলো এলোমেলো (Shuffle) করা হবে
+    if (!currentRiddleObj) {
+        const randomRiddle = riddleBank[Math.floor(Math.random() * riddleBank.length)];
+        const shuffledOptions = [...randomRiddle.options].sort(() => Math.random() - 0.5);
+        currentRiddleObj = {
+            qEn: randomRiddle.qEn,
+            qHi: randomRiddle.qHi,
+            options: shuffledOptions
+        };
+    }
 
     gameStageEl.innerHTML = `
         <div class="screen active">
@@ -349,12 +384,12 @@ function startStage2() {
             <p id="s2-inst" style="margin-bottom: 15px;">${t.stage2Instruction}</p>
             <div style="background: rgba(255,255,255,0.08); padding: 20px; border-radius: 12px; border: 1px solid #ffd166; max-width: 620px; margin: 0 auto;">
                 <p style="color: #ffd166; font-weight: 600; margin-bottom: 16px;">
-                    ${currentLang === 'hi' ? riddleHi : riddleEn}
+                    ${currentLang === 'hi' ? currentRiddleObj.qHi : currentRiddleObj.qEn}
                 </p>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
-                    ${options.map(opt => `
+                    ${currentRiddleObj.options.map((opt, idx) => `
                         <button class="lang-btn riddle-opt-btn" data-correct="${opt.correct}" style="padding: 10px 16px; border-radius: 10px; font-size: 1rem;">
-                            ${currentLang === 'hi' ? opt.hi : opt.en}
+                            ${idx + 1}. ${currentLang === 'hi' ? opt.hi : opt.en}
                         </button>
                     `).join('')}
                 </div>
@@ -366,15 +401,15 @@ function startStage2() {
     document.querySelectorAll(".riddle-opt-btn").forEach(btn => {
         btn.addEventListener("click", () => {
             if (btn.getAttribute("data-correct") === "true") {
-                score += 300; // চাবি পাওয়ার বোনাস স্কোর
+                score += 300;
                 playVictoryFanfare();
                 showVictoryScreen();
             } else {
                 score = Math.max(0, score - 25);
                 playKaliaHitSound();
                 document.getElementById("riddle-feedback").innerText = currentLang === 'hi'
-                    ? "गलत उत्तर! (-25 अंक) फिर से प्रयास करें।"
-                    : "Wrong answer! (-25 points) Try again to claim the Golden Key.";
+                    ? "गलत उत्तर! (-25 अंक) फिर से सोचें और सही विकल्प चुनें।"
+                    : "Wrong answer! (-25 points) Think again and pick the right option.";
             }
         });
     });
